@@ -200,14 +200,13 @@ class KisanMitraHandler(BaseHTTPRequestHandler):
         print("[Kisan Mitra]", format % args)
 
 
-if __name__ == "__main__":
-    server = ThreadingHTTPServer((HOST, PORT), KisanMitraHandler)
-    print(f"\n🌱 KISAN MITRA RUNNING ON PORT {PORT}")
-    print("Open http://127.0.0.1:5000/ locally.")
-    print("Press Ctrl+C to stop.\n")
 
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nKisan Mitra server stopped.")
-        server.server_close()
+if __name__ == "__main__":
+    server = ThreadingHTTPServer(
+        ("0.0.0.0", int(os.environ.get("PORT", "5000"))),
+        KisanMitraHandler
+    )
+
+    print(f"Kisan Mitra running on port {server.server_port}", flush=True)
+    server.serve_forever()
+   
